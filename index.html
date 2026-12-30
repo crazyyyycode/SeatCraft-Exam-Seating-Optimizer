@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeatCraft - Exam Seating Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>SeatCraft</h1>
+    <p>Exam Seating Optimizer</p>
+    <span>Stage 3 - Working Prototype</span>
+</header>
+
+<div class="container">
+
+    <section class="dashboard">
+        <div class="card">
+            <h3>Total Students</h3>
+            <h2 id="studentCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Available Seats</h3>
+            <h2 id="seatCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Assigned Students</h3>
+            <h2 id="assignedCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Penalty</h3>
+            <h2 id="penaltyCount">0</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>1. Student Management</h2>
+
+        <input type="file" id="csvFile" accept=".csv">
+        <button onclick="uploadCSV()">Upload Students</button>
+        <button onclick="loadSample()">Load Sample Students</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Accessibility</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+        </table>
+
+        <p id="uploadMessage"></p>
+    </section>
+
+    <section class="panel">
+        <h2>2. Classroom Management</h2>
+
+        <label>Rows:</label>
+        <input type="number" id="rows" value="5" min="1">
+
+        <label>Benches per row:</label>
+        <input type="number" id="benches" value="4" min="1">
+
+        <label>Seats per bench:</label>
+        <input type="number" id="seats" value="2" min="1">
+
+        <button onclick="createClassroom()">Create Classroom</button>
+
+        <p>Click a seat to change its status.</p>
+
+        <div class="legend">
+            <span>Blue: Available</span>
+            <span>Red: Broken</span>
+            <span>Green: Accessible</span>
+            <span>Dark blue: Occupied</span>
+        </div>
+
+        <div id="classroom" class="classroom"></div>
+    </section>
+
+    <section class="panel">
+        <h2>3. Automatic Seating Arrangement</h2>
+
+        <button onclick="generateSeating()">Generate Seating</button>
+        <button onclick="calculatePenalty()">Calculate Penalty</button>
+        <button onclick="clearSeating()">Clear Seating</button>
+        <button onclick="window.print()">Print Seating Chart</button>
+
+        <p id="result"></p>
+
+        <h3>Penalty Breakdown</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rule</th>
+                    <th>Violations</th>
+                    <th>Penalty</th>
+                </tr>
+            </thead>
+            <tbody id="penaltyTable"></tbody>
+        </table>
+    </section>
+
+    <section class="panel">
+        <h2>4. Manual Seat Swapping</h2>
+
+        <label>First Student:</label>
+        <select id="studentA"></select>
+
+        <label>Second Student:</label>
+        <select id="studentB"></select>
+
+        <button onclick="swapStudents()">Swap Seats</button>
+
+        <p id="swapMessage"></p>
+    </section>
+
+</div>
+
+<footer>
+    <p>SeatCraft | Exam Seating Optimizer | Stage 3</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
